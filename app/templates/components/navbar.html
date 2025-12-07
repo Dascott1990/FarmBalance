@@ -1,0 +1,366 @@
+{% if session.get('user_id') %}
+<!-- Theme & Quick Actions Toggle -->
+<div class="quick-actions-container position-fixed top-0 end-0 mt-3 me-3 z-3 d-flex gap-2">
+    <!-- Quick Reminder -->
+    <button class="btn btn-sm btn-warning rounded-pill" 
+            data-bs-toggle="modal" data-bs-target="#quickReminderModal"
+            title="Set a quick reminder">
+        <i class="fas fa-bell me-1"></i>
+        <span class="d-none d-sm-inline">Remind Me</span>
+    </button>
+    
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="btn btn-sm btn-outline-secondary rounded-pill" 
+            aria-label="Toggle theme" title="Toggle dark/light mode">
+        <i class="fas fa-moon me-1"></i>
+        <span class="d-none d-sm-inline">Theme</span>
+    </button>
+</div>
+
+<!-- Main Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark earth-tone-bg shadow-lg border-bottom border-3 border-success">
+    <div class="container">
+        <!-- Brand with Logo -->
+        <a class="navbar-brand farm-brand d-flex align-items-center" href="{{ url_for('main.dashboard') }}">
+            <div class="me-2">
+                <i class="fas fa-seedling fa-lg text-success"></i>
+                <i class="fas fa-laptop-code fa-sm ms-1 text-warning"></i>
+            </div>
+            <div>
+                <span class="fs-4">FarmBalance</span>
+                <small class="d-block text-success" style="font-size: 0.7rem; line-height: 1;">
+                    From Soil to Soul • Ottawa
+                </small>
+            </div>
+        </a>
+        
+        <!-- Daily Motivation Badge -->
+        <div class="d-none d-lg-block mx-3">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                <i class="fas fa-bullhorn me-1"></i>
+                <span id="daily-motivation">Get up & build your legacy!</span>
+            </span>
+        </div>
+        
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarMain" aria-controls="navbarMain" 
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            <span class="notification-dot"></span>
+        </button>
+        
+        <!-- Navbar Content -->
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <!-- Center Navigation -->
+            <ul class="navbar-nav mx-auto farm-nav">
+                <li class="nav-item mx-2">
+                    <a class="nav-link d-flex align-items-center" href="{{ url_for('main.dashboard') }}">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link d-flex align-items-center" href="{{ url_for('main.create_note') }}">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        <span>New Seed</span>
+                    </a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link d-flex align-items-center" href="#">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span>Schedule</span>
+                    </a>
+                </li>
+                <li class="nav-item mx-2 dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" 
+                       id="projectsDropdown" role="button" data-bs-toggle="dropdown" 
+                       aria-expanded="false">
+                        <i class="fas fa-project-diagram me-2"></i>
+                        <span>Projects</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+                        <li><h6 class="dropdown-header text-success">Farm-Tech Vision</h6></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-tractor text-success me-2"></i>Digital Oba's Farm
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-handshake text-warning me-2"></i>Farmer Connect
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-chart-line text-info me-2"></i>Supply Chain AI
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-lightbulb text-warning me-2"></i>New Idea
+                        </a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <!-- Right Side - User & Actions -->
+            <div class="navbar-nav">
+                <!-- Notifications -->
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" 
+                       id="notificationsDropdown" role="button" data-bs-toggle="dropdown" 
+                       aria-expanded="false">
+                        <div class="position-relative">
+                            <i class="fas fa-bell fa-lg"></i>
+                            <span class="notification-dot"></span>
+                        </div>
+                        <span class="ms-2 d-none d-lg-inline">Alerts</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" 
+                        aria-labelledby="notificationsDropdown">
+                        <li><h6 class="dropdown-header">Today's Reminders</h6></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="d-flex w-100 justify-content-between">
+                                <div>
+                                    <i class="fas fa-users me-2 text-info"></i>
+                                    <strong>Meet Ottawa farmers</strong>
+                                </div>
+                                <small>10:00 AM</small>
+                            </div>
+                            <small class="text-muted">Market research at Ottawa Farmers' Market</small>
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <div class="d-flex w-100 justify-content-between">
+                                <div>
+                                    <i class="fas fa-code me-2 text-success"></i>
+                                    <strong>Build MVP</strong>
+                                </div>
+                                <small>2:00 PM</small>
+                            </div>
+                            <small class="text-muted">Farmer-restaurant chat prototype</small>
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center text-warning" 
+                               href="#" data-bs-toggle="modal" data-bs-target="#reminderModal">
+                            <i class="fas fa-plus-circle me-1"></i>Add Reminder
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <!-- User Profile -->
+                <div class="nav-item dropdown ms-3">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" 
+                       id="userDropdown" role="button" data-bs-toggle="dropdown" 
+                       aria-expanded="false">
+                        <div class="me-2">
+                            <div class="rounded-circle bg-success p-2">
+                                <i class="fas fa-user-tie text-white"></i>
+                            </div>
+                        </div>
+                        <div class="d-none d-md-block text-start">
+                            <div class="small fw-bold">Farmer's Son</div>
+                            <div class="xsmall text-success">Building Legacy</div>
+                        </div>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" 
+                        aria-labelledby="userDropdown">
+                        <li>
+                            <div class="dropdown-item-text">
+                                <div class="fw-bold">{{ session.get('email') }}</div>
+                                <small class="text-success">From Nigerian Soil to Canadian Tech</small>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ url_for('main.dashboard') }}">
+                            <i class="fas fa-home me-2"></i>Dashboard
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-cogs me-2"></i>Settings
+                        </a></li>
+                        <li><a class="dropdown-item" href="#">
+                            <i class="fas fa-history me-2"></i>Activity Log
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-warning" href="{{ url_for('main.logout') }}">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Quick Reminder Modal -->
+<div class="modal fade" id="quickReminderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header growth-tone-bg">
+                <h5 class="modal-title">
+                    <i class="fas fa-bullhorn me-2"></i>Quick Reminder
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="quickReminderForm">
+                    <div class="mb-3">
+                        <label class="form-label">What needs doing?</label>
+                        <input type="text" class="form-control" placeholder="e.g., Call Ottawa farmer" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">When?</label>
+                        <select class="form-select">
+                            <option>Today</option>
+                            <option>Tomorrow</option>
+                            <option>This Week</option>
+                            <option>Next Week</option>
+                        </select>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-2"></i>Set Reminder
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Reminder Modal -->
+<div class="modal fade" id="reminderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header farm-gradient text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-calendar-plus me-2"></i>Schedule Action
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Will be added in routes.py later -->
+                <p>Detailed reminder/scheduling system coming soon!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<!-- Navigation for logged out users -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom">
+    <div class="container">
+        <a class="navbar-brand farm-brand d-flex align-items-center" href="{{ url_for('main.index') }}">
+            <div class="me-2">
+                <i class="fas fa-seedling fa-lg text-success"></i>
+                <i class="fas fa-laptop-code fa-sm ms-1 text-warning"></i>
+            </div>
+            <div>
+                <span class="fs-4">FarmBalance</span>
+                <small class="d-block text-success" style="font-size: 0.7rem; line-height: 1;">
+                    From Soil to Soul • Ottawa
+                </small>
+            </div>
+        </a>
+        
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarMain" aria-controls="navbarMain" 
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto farm-nav">
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="{{ url_for('main.index') }}">
+                        <i class="fas fa-home me-1"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" href="{{ url_for('main.login') }}">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link btn btn-outline-success px-3" href="{{ url_for('main.setup') }}">
+                        <i class="fas fa-user-plus me-1"></i>Start Building
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+{% endif %}
+
+<script>
+    // Enhanced theme toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle?.querySelector('i');
+        const htmlElement = document.documentElement;
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-bs-theme', savedTheme);
+        
+        if (themeIcon) {
+            themeIcon.className = savedTheme === 'dark' ? 'fas fa-sun me-1' : 'fas fa-moon me-1';
+        }
+        
+        // Theme toggle functionality
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                htmlElement.setAttribute('data-bs-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                if (themeIcon) {
+                    themeIcon.className = newTheme === 'dark' ? 'fas fa-sun me-1' : 'fas fa-moon me-1';
+                }
+                
+                document.dispatchEvent(new CustomEvent('themeChanged', { 
+                    detail: { theme: newTheme } 
+                }));
+            });
+        }
+        
+        // Listen for theme changes
+        document.addEventListener('themeChanged', (e) => {
+            htmlElement.setAttribute('data-bs-theme', e.detail.theme);
+            localStorage.setItem('theme', e.detail.theme);
+        });
+        
+        // Daily motivation messages
+        const motivations = [
+            "Get up & build your legacy!",
+            "Your father farmed with hands, you farm with code!",
+            "From Nigerian soil to Canadian tech!",
+            "Build what your father needed!",
+            "Today: Talk to one farmer.",
+            "The fields are waiting - both your father's and yours!",
+            "Digital Oba's Farm starts today!",
+            "Bridge two worlds: Tradition + Technology",
+            "Your superpower: Farmer's Son Perspective"
+        ];
+        
+        const motivationElement = document.getElementById('daily-motivation');
+        if (motivationElement) {
+            // Change every 30 seconds
+            let index = 0;
+            setInterval(() => {
+                motivationElement.textContent = motivations[index];
+                index = (index + 1) % motivations.length;
+            }, 30000);
+            
+            // Start with random
+            motivationElement.textContent = motivations[Math.floor(Math.random() * motivations.length)];
+        }
+        
+        // Quick reminder form
+        const quickReminderForm = document.getElementById('quickReminderForm');
+        if (quickReminderForm) {
+            quickReminderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                alert('Reminder set! "Get up and do it!"');
+                bootstrap.Modal.getInstance(document.getElementById('quickReminderModal')).hide();
+                this.reset();
+            });
+        }
+    });
+</script>

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Note{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-range::-webkit-slider-thumb {
+        background: var(--bs-primary);
+    }
+    .form-range::-moz-range-thumb {
+        background: var(--bs-primary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header -->
+            <div class="mb-5">
+                <h1 class="h2 fw-bold mb-2">
+                    <i class="fas fa-edit me-2"></i>
+                    Edit Note
+                </h1>
+                <p class="text-muted">Update your note</p>
+            </div>
+            
+            <!-- Form -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" class="needs-validation" novalidate>
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-bold">
+                                <i class="fas fa-heading me-2"></i>Title
+                            </label>
+                            <input type="text" class="form-control" id="title" name="title" 
+                                   value="{{ note.title }}" required>
+                            <div class="invalid-feedback">
+                                Please enter a title for your note.
+                            </div>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="mb-4">
+                            <label for="content" class="form-label fw-bold">
+                                <i class="fas fa-edit me-2"></i>Content
+                            </label>
+                            <textarea class="form-control" id="content" name="content" rows="8" required>{{ note.content }}</textarea>
+                            <div class="invalid-feedback">
+                                Please enter the content for your note.
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mb-4">
+                            <!-- Category -->
+                            <div class="col-md-6">
+                                <label for="category" class="form-label fw-bold">
+                                    <i class="fas fa-folder me-2"></i>Category
+                                </label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="General" {% if note.category == 'General' %}selected{% endif %}>General</option>
+                                    <option value="Health" {% if note.category == 'Health' %}selected{% endif %}>Health</option>
+                                    <option value="Finance" {% if note.category == 'Finance' %}selected{% endif %}>Finance</option>
+                                    <option value="Business" {% if note.category == 'Business' %}selected{% endif %}>Business</option>
+                                    <option value="Personal" {% if note.category == 'Personal' %}selected{% endif %}>Personal</option>
+                                    <option value="Ideas" {% if note.category == 'Ideas' %}selected{% endif %}>Ideas</option>
+                                    <option value="Goals" {% if note.category == 'Goals' %}selected{% endif %}>Goals</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Tags -->
+                            <div class="col-md-6">
+                                <label for="tags" class="form-label fw-bold">
+                                    <i class="fas fa-tags me-2"></i>Tags
+                                </label>
+                                <input type="text" class="form-control" id="tags" name="tags" 
+                                       value="{{ note.tags or '' }}" placeholder="tag1, tag2, tag3">
+                                <div class="form-text">Separate with commas</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-3 mb-5">
+                            <!-- Progress -->
+                            <div class="col-md-6">
+                                <label for="progress" class="form-label fw-bold">
+                                    <i class="fas fa-chart-line me-2"></i>Progress
+                                </label>
+                                <input type="range" class="form-range" id="progress" name="progress" 
+                                       min="0" max="100" value="{{ note.progress }}"
+                                       oninput="document.getElementById('progress-value').textContent = this.value + '%'">
+                                <div class="d-flex justify-content-between small text-muted mt-1">
+                                    <span>0%</span>
+                                    <span id="progress-value">{{ note.progress }}%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Priority -->
+                            <div class="col-md-6">
+                                <label for="priority" class="form-label fw-bold">
+                                    <i class="fas fa-flag me-2"></i>Priority
+                                </label>
+                                <select class="form-select" id="priority" name="priority">
+                                    <option value="1" {% if note.priority == 1 %}selected{% endif %}>Low</option>
+                                    <option value="2" {% if note.priority == 2 %}selected{% endif %}>Medium</option>
+                                    <option value="3" {% if note.priority == 3 %}selected{% endif %}>High</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 pt-4 border-top">
+                            <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>
+                                Update Note
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize progress value display
+    document.getElementById('progress-value').textContent = '{{ note.progress }}%';
+    
+    // Form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}

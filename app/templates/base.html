@@ -1,0 +1,64 @@
+{% include "components/header.html" %}
+
+    <!-- Include Navbar -->
+    {% include "components/navbar.html" %}
+
+    <!-- Include Flash Messages -->
+    {% include "components/flash_messages.html" %}
+
+    <!-- Main Content -->
+    <main class="main-content py-4" role="main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Include Footer -->
+    {% include "components/footer.html" %}
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize all Bootstrap components
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Initialize popovers
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl);
+            });
+            
+            // Add active class to current nav link
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+            
+            // Screen size detection
+            function updateScreenSizeClass() {
+                const width = window.innerWidth;
+                document.body.classList.remove('screen-xs', 'screen-sm', 'screen-md', 'screen-lg', 'screen-xl', 'screen-xxl');
+                
+                if (width < 576) document.body.classList.add('screen-xs');
+                else if (width < 768) document.body.classList.add('screen-sm');
+                else if (width < 992) document.body.classList.add('screen-md');
+                else if (width < 1200) document.body.classList.add('screen-lg');
+                else if (width < 1400) document.body.classList.add('screen-xl');
+                else document.body.classList.add('screen-xxl');
+            }
+            
+            updateScreenSizeClass();
+            window.addEventListener('resize', updateScreenSizeClass);
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

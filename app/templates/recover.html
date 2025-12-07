@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Recover PIN{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="text-center mb-5">
+                <div class="text-warning mb-3">
+                    <i class="fas fa-key fa-3x"></i>
+                </div>
+                <h1 class="h2 fw-bold mb-2">Recover PIN</h1>
+                <p class="text-muted">Use your recovery code from email</p>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" class="needs-validation" novalidate>
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-bold">
+                                <i class="fas fa-envelope me-2"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                            <div class="invalid-feedback">
+                                Please enter your email address.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="recovery_code" class="form-label fw-bold">
+                                <i class="fas fa-shield-alt me-2"></i>6-Digit Recovery Code
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="recovery_code" 
+                                   name="recovery_code" pattern="\d{6}" maxlength="6" required>
+                            <div class="form-text">Check your email for the recovery code</div>
+                            <div class="invalid-feedback">
+                                Please enter the 6-digit recovery code.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="new_pin" class="form-label fw-bold">
+                                <i class="fas fa-lock me-2"></i>New PIN (4+ digits)
+                            </label>
+                            <input type="password" class="form-control form-control-lg" id="new_pin" 
+                                   name="new_pin" pattern="\d{4,}" minlength="4" required>
+                            <div class="invalid-feedback">
+                                New PIN must be at least 4 digits.
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-redo me-2"></i>
+                                Reset PIN
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('main.login') }}" class="text-decoration-none">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Form validation
+    (function () {
+        'use strict'
+        
+        var forms = document.querySelectorAll('.needs-validation')
+        
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}

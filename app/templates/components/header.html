@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>{% block title %}FarmBalance OS - From Soil to Soul{% endblock %}</title>
+    
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <style>
+        :root {
+            --farm-green: #2E8B57;
+            --soil-brown: #8B4513;
+            --sun-yellow: #FFD700;
+            --sky-blue: #87CEEB;
+            --harvest-gold: #DAA520;
+            --fresh-green: #228B22;
+        }
+        
+        [data-bs-theme="dark"] {
+            --farm-green: #3CB371;
+            --soil-brown: #A0522D;
+            --sun-yellow: #FFC107;
+            --sky-blue: #4682B4;
+            --harvest-gold: #B8860B;
+            --fresh-green: #32CD32;
+        }
+        
+        .farm-gradient {
+            background: linear-gradient(135deg, var(--soil-brown) 0%, var(--farm-green) 100%);
+        }
+        
+        .farm-gradient-reverse {
+            background: linear-gradient(135deg, var(--farm-green) 0%, var(--soil-brown) 100%);
+        }
+        
+        .sunrise-gradient {
+            background: linear-gradient(135deg, var(--sun-yellow) 0%, var(--sky-blue) 100%);
+        }
+        
+        .harvest-gradient {
+            background: linear-gradient(135deg, var(--harvest-gold) 0%, var(--fresh-green) 100%);
+        }
+        
+        .farm-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .farm-nav {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        
+        .earth-tone-bg {
+            background-color: var(--soil-brown);
+            color: white;
+        }
+        
+        .growth-tone-bg {
+            background-color: var(--farm-green);
+            color: white;
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        /* Ensure theme applies to all elements */
+        [data-bs-theme="dark"] {
+            color-scheme: dark;
+        }
+        
+        [data-bs-theme="light"] {
+            color-scheme: light;
+        }
+        
+        /* Fix for navbar dropdown in dark mode */
+        [data-bs-theme="dark"] .dropdown-menu {
+            --bs-dropdown-bg: var(--bs-dark);
+            --bs-dropdown-color: var(--bs-light);
+            --bs-dropdown-link-color: var(--bs-light);
+            --bs-dropdown-link-hover-color: var(--bs-light);
+            --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.15);
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--sun-yellow);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .growth-animation {
+            animation: grow 2s ease-in-out infinite;
+        }
+        
+        @keyframes grow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="farm-bg">

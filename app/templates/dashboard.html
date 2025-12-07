@@ -1,0 +1,491 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FarmBalance OS{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-card {
+        background: linear-gradient(135deg, rgba(46, 139, 87, 0.1) 0%, rgba(139, 69, 19, 0.1) 100%);
+        border: 2px solid var(--farm-green);
+        border-radius: 15px;
+    }
+    
+    .vision-card {
+        background: linear-gradient(135deg, rgba(218, 165, 32, 0.1) 0%, rgba(34, 139, 34, 0.1) 100%);
+        border-left: 4px solid var(--harvest-gold);
+    }
+    
+    .action-card {
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(135, 206, 235, 0.1) 100%);
+        border-left: 4px solid var(--sun-yellow);
+        transition: transform 0.3s ease;
+    }
+    
+    .action-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .progress-farm {
+        height: 10px;
+        border-radius: 5px;
+        background-color: rgba(139, 69, 19, 0.2);
+    }
+    
+    .progress-farm-bar {
+        background: linear-gradient(90deg, var(--soil-brown), var(--farm-green));
+        border-radius: 5px;
+    }
+    
+    .legacy-badge {
+        background: linear-gradient(135deg, var(--harvest-gold), var(--sun-yellow));
+        color: #000;
+        font-weight: bold;
+    }
+    
+    .farm-pulse {
+        animation: farmPulse 2s infinite;
+    }
+    
+    @keyframes farmPulse {
+        0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(46, 139, 87, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(46, 139, 87, 0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Welcome -->
+    <div class="hero-card p-4 p-md-5 mb-5 position-relative overflow-hidden">
+        <div class="position-absolute top-0 end-0 opacity-25" style="font-size: 8rem;">
+            <i class="fas fa-seedling text-success"></i>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle bg-success p-3 me-3 farm-pulse">
+                        <i class="fas fa-user-tie fa-2x text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="h2 fw-bold mb-1">Welcome, Farmer's Son</h1>
+                        <p class="text-success mb-0">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            Building Digital Oba's Farm from Ottawa
+                        </p>
+                    </div>
+                </div>
+                <p class="lead mb-4">
+                    <em>"Your father farmed with hands in Nigeria. You farm data with code in Canada. 
+                    Both feed communities. Today you build the bridge between these worlds."</em>
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge legacy-badge px-3 py-2">
+                        <i class="fas fa-crown me-1"></i>Legacy Builder
+                    </span>
+                    <span class="badge bg-success px-3 py-2">
+                        <i class="fas fa-tractor me-1"></i>Farm-Tech Visionary
+                    </span>
+                    <span class="badge bg-warning px-3 py-2">
+                        <i class="fas fa-code me-1"></i>Full-Stack Farmer
+                    </span>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-quote-left fa-2x text-success opacity-50"></i>
+                    </div>
+                    <h3 class="h5 fw-bold mb-3">Today's Mission</h3>
+                    <p class="mb-3">
+                        <strong>Talk to one Ottawa farmer.</strong><br>
+                        Listen to their struggle. Find the digital solution.
+                    </p>
+                    <a href="#" class="btn btn-success btn-lg w-100" 
+                       data-bs-toggle="modal" data-bs-target="#reminderModal">
+                        <i class="fas fa-bullhorn me-2"></i>
+                        Set Farmer Meeting
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 action-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Seeds Planted</p>
+                            <h2 class="fw-bold mb-0">{{ stats.total }}</h2>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-seedling text-success fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="progress-farm">
+                            <div class="progress-farm-bar
+                            <div class="progress-farm-bar" style="width: {{ stats.progress }}%"></div>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0">{{ stats.completed }} of {{ stats.total }} complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 action-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Farmers Connected</p>
+                            <h2 class="fw-bold mb-0">{{ stats.farmers }}</h2>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-users text-warning fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-user-check text-success me-2"></i>
+                            <span class="small">Goal: Connect 50 farmers this month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 action-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Code Commits</p>
+                            <h2 class="fw-bold mb-0">{{ stats.commits }}</h2>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-code-branch text-primary fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-fire text-danger me-2"></i>
+                            <span class="small">Daily coding streak: 42 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 action-card">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted small mb-1">Legacy Score</p>
+                            <h2 class="fw-bold mb-0">{{ stats.score }}/100</h2>
+                        </div>
+                        <div class="bg-brown bg-opacity-10 p-3 rounded">
+                            <i class="fas fa-award text-brown fa-2x"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-arrow-up text-success me-2"></i>
+                            <span class="small">+15 points this week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Two Columns Layout -->
+    <div class="row g-4">
+        <!-- Left Column: Vision & Actions -->
+        <div class="col-lg-8">
+            <!-- Daily Actions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 pt-4 pb-3">
+                    <h3 class="h5 fw-bold mb-0">
+                        <i class="fas fa-tasks text-success me-2"></i>
+                        Today's Farm Tasks
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Task</th>
+                                    <th scope="col">Priority</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in tasks %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="form-check me-3">
+                                                <input class="form-check-input" type="checkbox" {% if task.completed %}checked{% endif %}>
+                                            </div>
+                                            <div>
+                                                <strong>{{ task.title }}</strong>
+                                                <p class="small text-muted mb-0">{{ task.description }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge {% if task.priority == 'high' %}bg-danger{% elif task.priority == 'medium' %}bg-warning{% else %}bg-info{% endif %}">
+                                            {{ task.priority|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge {% if task.status == 'done' %}bg-success{% elif task.status == 'in_progress' %}bg-primary{% else %}bg-secondary{% endif %}">
+                                            {{ task.status|replace('_', ' ')|title }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-success" onclick="markTaskComplete('{{ task.id }}')">
+                                            <i class="fas fa-check me-1"></i>Complete
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Farm Vision -->
+            <div class="vision-card p-4 rounded mb-4">
+                <h3 class="h4 fw-bold mb-3">
+                    <i class="fas fa-eye text-warning me-2"></i>
+                    FarmBalance Vision
+                </h3>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-handshake fa-2x text-success opacity-75"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-2">Bridge Generations</h5>
+                                <p class="small mb-0">Connect your father's farming wisdom with modern technology to create sustainable solutions for farmers worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i class="fas fa-globe-africa fa-2x text-brown opacity-75"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-2">Digital Oba's Farm</h5>
+                                <p class="small mb-0">Build a platform that honors your father's legacy while empowering the next generation of farmers with technology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Progress & Inspiration -->
+        <div class="col-lg-4">
+            <!-- Progress Track -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 pt-4 pb-3">
+                    <h3 class="h5 fw-bold mb-0">
+                        <i class="fas fa-chart-line text-primary me-2"></i>
+                        Legacy Progress
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Platform Development</h6>
+                        {% for track in progress_tracks %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small">{{ track.name }}</span>
+                                <span class="small fw-bold">{{ track.percent }}%</span>
+                            </div>
+                            <div class="progress-farm">
+                                <div class="progress-farm-bar" style="width: {{ track.percent }}%"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="border-top pt-3">
+                        <h6 class="fw-bold mb-3">Weekly Focus</h6>
+                        <div class="alert alert-success">
+                            <div class="d-flex">
+                                <i class="fas fa-bullseye me-3 fa-lg mt-1"></i>
+                                <div>
+                                    <strong>This Week:</strong> Interview 3 local farmers about their record-keeping challenges.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Inspiration -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pt-4 pb-3">
+                    <h3 class="h5 fw-bold mb-0">
+                        <i class="fas fa-quote-right text-warning me-2"></i>
+                        Father's Wisdom
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-quote-left fa-3x opacity-25 text-brown"></i>
+                    </div>
+                    <blockquote class="blockquote text-center mb-4">
+                        <p class="fst-italic">"A good farmer leaves the land better than they found it. Your farm is now the digital soil - plant code that grows solutions for generations."</p>
+                    </blockquote>
+                    <div class="text-center">
+                        <img src="{{ url_for('static', filename='images/father.svg') }}" alt="Farmer" class="img-fluid" style="max-height: 100px;">
+                        <p class="small mt-2 mb-0">
+                            <strong>Remember Oba's Farm</strong><br>
+                            <em>Where every seed of effort grows into community nourishment</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reminder Modal -->
+<div class="modal fade" id="reminderModal" tabindex="-1" aria-labelledby="reminderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reminderModalLabel">
+                    <i class="fas fa-calendar-check me-2 text-success"></i>
+                    Schedule Farmer Meeting
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="meetingForm">
+                    <div class="mb-3">
+                        <label for="farmerName" class="form-label">Farmer Name</label>
+                        <input type="text" class="form-control" id="farmerName" placeholder="Enter farmer's name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="meetingDate" class="form-label">Meeting Date</label>
+                        <input type="datetime-local" class="form-control" id="meetingDate">
+                    </div>
+                    <div class="mb-3">
+                        <label for="discussionTopic" class="form-label">Discussion Focus</label>
+                        <select class="form-select" id="discussionTopic">
+                            <option selected>Select a topic</option>
+                            <option value="record_keeping">Record Keeping Challenges</option>
+                            <option value="market_access">Market Access & Pricing</option>
+                            <option value="sustainability">Sustainable Practices</option>
+                            <option value="technology">Technology Adoption Barriers</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="followupCheck">
+                        <label class="form-check-label" for="followupCheck">
+                            Schedule follow-up meeting
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="scheduleMeeting()">
+                    <i class="fas fa-calendar-plus me-1"></i>
+                    Schedule Meeting
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function markTaskComplete(taskId) {
+    // Simulate API call
+    fetch(`/api/tasks/${taskId}/complete`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+function scheduleMeeting() {
+    const form = document.getElementById('meetingForm');
+    const formData = {
+        farmerName: document.getElementById('farmerName').value,
+        meetingDate: document.getElementById('meetingDate').value,
+        topic: document.getElementById('discussionTopic').value,
+        followup: document.getElementById('followupCheck').checked
+    };
+    
+    // Simulate API call
+    fetch('/api/meetings/schedule', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Meeting scheduled successfully!');
+            $('#reminderModal').modal('hide');
+            form.reset();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+// Update local time for Ottawa
+function updateLocalTime() {
+    const options = { 
+        timeZone: 'America/Toronto',
+        hour12: true,
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+    
+    const ottawaTime = new Date().toLocaleString('en-US', options);
+    document.getElementById('ottawaTime').textContent = ottawaTime;
+}
+
+// Update time every second
+setInterval(updateLocalTime, 1000);
+updateLocalTime(); // Initial call
+</script>
+{% endblock %}
